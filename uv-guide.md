@@ -1,15 +1,17 @@
 # `uv` & `uvx` Complete Guide
 
-**`uv`** is an extremely fast Python package and project manager written in Rust by Astral. It replaces `pip`, `venv`, `pyenv`, `pipx`, `pip-tools`, and `poetry` in a single tool.
+**`uv`** is an extremely fast **Python** package and project manager written in Rust by Astral. It replaces `pip`, `venv`, `pyenv`, `pipx`, `pip-tools`, and `poetry` in a single tool.
+
+> **Note — Python only:** `uv` and `uvx` are strictly for **Python** projects and Python tools. They cannot be used to create or install JavaScript/TypeScript frameworks such as **React, Next.js, Express, or NestJS**—for those, use Node.js tools like **`npm`/`npx`**, **`pnpm`**, or **`bun`** instead.
 
 ---
 
 ## 1. Project & Dependency Management
 
-Create projects, manage dependencies (including dev/optional groups), and keep environments reproducible via `pyproject.toml` and `uv.lock`.
+Create **Python** projects, manage dependencies (including dev/optional groups), and keep environments reproducible via `pyproject.toml` and `uv.lock`.
 
 ```powershell
-uv init my-app                  # Create a new project (--app, --lib, or --package)
+uv init my-app                  # Create a new Python project (--app, --lib, or --package)
 cd my-app
 uv add requests                 # Add a runtime dependency
 uv add --dev pytest             # Add a dev-only dependency
@@ -21,6 +23,22 @@ uv tree                         # View the full dependency tree
 uv version --bump minor         # Read or bump the project's version
 uv export -o requirements.txt   # Export uv.lock to requirements.txt / other formats
 ```
+
+### Understanding `uv init` Project Types (Python Only)
+
+`uv init` only creates **Python** projects. The flags control which template `uv` generates:
+
+- **`--app` (default):** A standard Python application you run directly (e.g., FastAPI/Flask/Django backends, automation scripts, bots, data/ML projects). Creates a flat layout with `main.py` and `pyproject.toml`.
+- **`--lib`:** A reusable Python library meant to be imported by other projects or published to PyPI. Creates a `src/<name>/` layout with `py.typed` and a `[build-system]` in `pyproject.toml`.
+- **`--package`:** A packaged Python application / CLI tool (e.g., terminal commands or MCP servers) with a `src/<name>/` layout, `[build-system]`, and `[project.scripts]` entry point.
+- **`--script`:** Creates a single standalone Python script file (`uv init --script hello.py`) instead of a full project folder.
+
+> **Using JavaScript/TypeScript instead?** Use these equivalents for JS/TS frameworks:
+> - **React (Vite):** `npm create vite@latest my-react-app`
+> - **Next.js:** `npx create-next-app@latest my-next-app`
+> - **NestJS:** `npx @nestjs/cli new my-nest-app`
+> - **Express:** `npm init -y` then `npm install express`
+> - *(For a fast `uv`-like experience in JS/TS, use **`pnpm`** or **`bun`**.)*
 
 ---
 
