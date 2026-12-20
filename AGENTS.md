@@ -15,6 +15,7 @@ This file is the primary source of truth for AI coding assistants (Antigravity/G
 - Typecheck: `npm run typecheck`
 - Lint: `npm run lint`
 - Format: `npm run format`
+- Full verification check: `npm run check` (runs typecheck + lint + tests)
 
 ## 3. Folder Conventions
 - Keep route handlers thin in `src/app/`.
