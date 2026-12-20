@@ -9,11 +9,12 @@ This file is the primary source of truth for AI coding assistants (Antigravity/G
 - **Linting & Formatting:** ESLint + Prettier
 
 ## 2. Common Commands
-- Run dev server: `npx tsx watch src/index.js` (or `npm run dev` once configured)
-- Run tests: `npx vitest run`
-- Typecheck: `npx tsc --noEmit`
-- Lint: `npx eslint .`
-- Format: `npx prettier --write .`
+- Run dev server: `npm run dev`
+- Build for production: `npm run build`
+- Run tests: `npm test`
+- Typecheck: `npm run typecheck`
+- Lint: `npm run lint`
+- Format: `npm run format`
 
 ## 3. Folder Conventions
 - Keep route handlers thin in `src/app/`.
